@@ -1,10 +1,13 @@
-
 // To be able to reference these globals with the PTM docs,
 // allow them to stay in their original case
 #![allow(non_upper_case_globals)]
 
 // ╔══════════════════════════════════════════════════════════╗
 // ║  TPM Command Codes according to Library Part 2 Table 12  ║
+// ║                                                          ║
+// ║ Theoretically these have a specific format in the upper  ║
+// ║ bits, but for spec-defined codes these are all 0,        ║
+// ║ so these values match anyway (See "6.5.1 Format").       ║
 // ╚══════════════════════════════════════════════════════════╝
 pub const TPM_CC_FIRST: u32 = 0x0000011F;
 pub const TPM_CC_NV_UndefineSpaceSpecial: u32 = 0x0000011F;
@@ -145,3 +148,29 @@ pub const TPM_CC_VerifySequenceStart: u32 = 0x000001A9;
 pub const TPM_CC_SignSequenceStart: u32 = 0x000001AA;
 pub const TPM_CC_LAST: u32 = 0x000001AA;
 pub const CC_VEND: u32 = 0x20000000;
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  TPM_ST Constants according to Library Part 2 Table 21   ║
+// ╚══════════════════════════════════════════════════════════╝
+
+// Structure tags are used to disambiguate structures.
+pub const TPM_ST_RSP_COMMAND: u16 = 0x00C4;
+pub const TPM_ST_NULL: u16 = 0x8000;
+pub const TPM_ST_NO_SESSIONS: u16 = 0x8001;
+pub const TPM_ST_SESSIONS: u16 = 0x8002;
+pub const TPM_ST_ATTEST_NV: u16 = 0x8014;
+pub const TPM_ST_ATTEST_COMMAND_AUDIT: u16 = 0x8015;
+pub const TPM_ST_ATTEST_SESSION_AUDIT: u16 = 0x8016;
+pub const TPM_ST_ATTEST_CERTIFY: u16 = 0x8017;
+pub const TPM_ST_ATTEST_QUOTE: u16 = 0x8018;
+pub const TPM_ST_ATTEST_TIME: u16 = 0x8019;
+pub const TPM_ST_ATTEST_CREATION: u16 = 0x801A;
+pub const TPM_ST_ATTEST_NV_DIGEST: u16 = 0x801C;
+pub const TPM_ST_CREATION: u16 = 0x8021;
+pub const TPM_ST_VERIFIED: u16 = 0x8022;
+pub const TPM_ST_AUTH_SECRET: u16 = 0x8023;
+pub const TPM_ST_HASHCHECK: u16 = 0x8024;
+pub const TPM_ST_AUTH_SIGNED: u16 = 0x8025;
+pub const TPM_ST_MESSAGE_VERIFIED: u16 = 0x8024;
+pub const TPM_ST_DIGEST_VERIFIED: u16 = 0x8027;
+pub const TPM_ST_FU_MANIFEST: u16 = 0x8029;
