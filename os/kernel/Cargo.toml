@@ -32,7 +32,7 @@ virtio = { package = "virtio-drivers", git = "https://github.com/hhu-bsinfo/virt
 
 # External depencies
 spin = "0.12"
-x86_64 = "0.15.2"
+x86_64 = "0.15.5"
 linked_list_allocator = { version = "0.10.6", features = ["alloc_ref"] }
 ps2 = { git = "https://github.com/0xSiO/ps2-rs.git" }
 pc-keyboard = "0.9"
@@ -40,7 +40,7 @@ chrono = { version = "0.4.40", default-features = false, features = ["alloc"] }
 nolock = { version = "0.4.1", default-features = false, features = ["queues"] }
 thingbuf = { version = "0.1", default-features = false, features = ["alloc"] }
 acpi = "5.2.0"
-x2apic = "0.5.0"
+x2apic = "0.5.1"
 raw-cpuid = "11.2.0"
 smallmap = "1.4.2"
 log = "0.4.26"
@@ -53,7 +53,7 @@ mbrs = { version = "0.3.1", default-features = false, features = ["no-std"] }
 num_enum = { version = "0.7.3", default-features = false }
 llfree = { git = "https://github.com/luhsra/llfree-rs", default-features = false, rev = "da75cc496c5dfcaac84a2814f12477a0b1bca3ba" }
 uuid = { version = "1.23.1", default-features = false, features = ["v7"] }
-tpm2 = "0.1.0"
+tpm2 = "0.2.0"
 tock-registers = "0.10.1"
 
 # these three need to be updated in sync
