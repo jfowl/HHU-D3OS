@@ -16,4 +16,4 @@ userspace = []
 [dependencies]
 # External depencies
 num_enum = { version = "0.7", default-features = false }
-bitflags = "1.0"
+bitflags = "1.3"

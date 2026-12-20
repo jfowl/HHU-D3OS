@@ -30,11 +30,11 @@ globals = { path = "../../library/globals" }
 text_buffer = { path = "../../library/text_buffer" }
 syntax = { path = "../../library/syntax" }
 
-log = "0.4.26"
+log = "0.4.35"
 hashbrown = "0.14.5"
 spin = "0.12"
 nolock = { version = "0.4.1", default-features = false, features = ["queues"] }
-chrono = { version = "0.4.42", default-features = false, features = ["alloc"] }
-libm = "0.2.8"
+chrono = { version = "0.4.45", default-features = false, features = ["alloc"] }
+libm = "0.2.16"
 pc-keyboard = "0.9"
 pulldown-cmark = { git = "https://github.com/pulldown-cmark/pulldown-cmark.git", version = "0.13.0", default-features = false, features = ["hashbrown"] }

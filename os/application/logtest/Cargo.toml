@@ -17,4 +17,4 @@ runtime = { path = "../../library/runtime" }
 terminal = { path = "../../library/terminal" }
 concurrent = { path = "../../library/concurrent" }
 logger = { path = "../../library/logger" }
-log = "0.4.26"
+log = "0.4.35"

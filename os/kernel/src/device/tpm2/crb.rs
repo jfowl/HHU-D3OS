@@ -73,7 +73,7 @@ register_structs! {
         (0x0070 => _reserved2),
 
         /// Command/Response Data may be defined as large as 3968. This is implementation-specific. However, the full address space has been reserved. This buffer MAY be aliased across localities. This field accepts data transfers from 1B up to the size indicated by TPM_CRB_INTF_ID_x.CapDataXferSizeSupport (see section 6.4.2.2 CRB Interface Identifier Register).
-        (0x0080 => pub crb_data_buffer: [ReadWrite<u8>; 3712]),
+        (0x0080 => pub crb_data_buffer: [u8; 3712]),
 
         /// Reserved for maximum size of Command/Response Buffer
         (0x0F00 => _reserved3),
@@ -143,7 +143,7 @@ register_bitfields![u32,
     ///
     /// (Why do you do this to me?)\
     /// See also "Table 39 — TPM_LOC_CTRL_4 Register Definition"
-    LocalityControlLocality4 [
+    pub LocalityControlLocality4 [
         /// Reads return 0\
         /// Writes (0): Ignored\
         /// Writes (1): Initiates the HASH_START TPM actions (see Section 5.3 Locality-Controlled Functions)
@@ -358,7 +358,7 @@ register_bitfields![u32,
     /// The Control Area Request register is used to manage TPM states as defined in Section 6.5.3.10 Interface Controls.
     ///
     /// See also "Table 41 — TPM CRB Control Area Request"
-    CrbControlAreaRequest [
+    pub CrbControlAreaRequest [
         /// Used by Software to request a TPM to transition to the Ready State.
         ///
         /// 1: Set to 1 by Software to indicate the TPM needs to be ready to receive a command.\
@@ -384,7 +384,7 @@ register_bitfields![u32,
     /// This register is used to indicate the current state and status of a TPM.
     ///
     /// See also "Table 42 — TPM CRB Control Area Status"
-    CrbControlAreaStatus [
+    pub CrbControlAreaStatus [
 
 
         /// Used by the TPM to indicate current status.\
@@ -422,7 +422,7 @@ register_bitfields![u32,
     /// Cancel may be used by Software to request a TPM to terminate processing the current command.
     ///
     /// See also "Table 43 — TPM CRB Control Cancel"
-    CrbControlCancel [
+    pub CrbControlCancel [
         Cancel                      OFFSET(0)   NUMBITS(32) [
             CancelACommand = 0,
             ClearFieldWhenCommandHasBeenCanceled = 1,
@@ -431,10 +431,10 @@ register_bitfields![u32,
 
 
     /// See also "Table 44 — TPM CRB Control Start"
-    CrbControlStart [
+    pub CrbControlStart [
         /// When set by software, indicates a command is ready for processing.
         /// When cleared by a TPM, the TPM has transitioned to Command Completion.
-        Start                       OFFSET(0)   NUMBITS(1) [],
+        CtrlStart                       OFFSET(0)   NUMBITS(1) [],
 
         /// Command Completion:
         ///

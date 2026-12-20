@@ -22,4 +22,4 @@ globals = { path = "../../library/globals" }
 
 # Extern dependencies
 spin = "0.12"
-log = "0.4.26"
+log = "0.4.35"
